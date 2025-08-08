@@ -1,0 +1,91 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Secreta</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('0')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 20 Julio 2025 </h3>
+    <h4>💌 Mi Querida Fer </h4>
+    <p>
+        No sé cómo lo hiciste, pero desde que llegaste a mi mundo, todo tiene más luz.  
+        Tus palabras me calman, tu risa me llena el alma, y tu mirada me hace sentir en casa.
+    </p>
+
+    <p>
+        Nunca imaginé amar así, con esta intensidad serena que me llena de paz y de ganas de quedarme a tu lado  
+        por siempre. Eres mi pensamiento constante, mi abrazo favorito, mi destino sin mapa.
+    </p>
+
+    <p>
+        Me enamora tu forma de ser, la dulzura con la que hablas, tu fuerza en los días difíciles  
+        y la manera en que me haces sentir amado sin decir una sola palabra.
+    </p>
+
+    <p>
+        No busco nada más, porque ya lo tengo todo contigo.  
+        Cada momento a tu lado es una historia que quiero repetir mil veces más.
+    </p>
+
+    <p>
+        Gracias por existir, por elegirme, por quedarte.  
+        Te amo con cada parte de mí, y en cada latido, estás tú.
+    </p>
+
+    <p>
+        Te amo profundamente.♡
+    </p>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '2007';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 4) {
+      input += digit;
+    }
+
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Contraseña incorecta, intenta de nuevo');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+
+</body>
+</html>
